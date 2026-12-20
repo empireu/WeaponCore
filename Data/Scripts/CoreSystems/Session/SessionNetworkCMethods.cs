@@ -745,6 +745,17 @@ namespace CoreSystems
             var lastPosition = position - velocity * StepConst;
             var prevVelocity0 = (Vector3D)frame.PrevVelocity0;
             var prevVelocity1 = (Vector3D)frame.PrevVelocity1;
+            var direction = (Vector3D)frame.Direction;
+
+            // Applied for both paths because client guidance steers from this heading while the flight controller blends position:
+            if (!Vector3D.IsZero(direction))
+            {
+                Vector3D.Normalize(ref direction, out p.Direction);
+            }
+            else if (!Vector3D.IsZero(velocity))
+            {
+                Vector3D.Normalize(ref velocity, out p.Direction);
+            }
 
             var maxSpeed = Math.Max(
                 p.MaxSpeed, 
@@ -769,11 +780,6 @@ namespace CoreSystems
                 p.Velocity = velocity;
                 p.PrevVelocity0 = prevVelocity0;
                 p.PrevVelocity1 = prevVelocity1;
-
-                if (!Vector3D.IsZero(velocity))
-                {
-                    Vector3D.Normalize(ref velocity, out p.Direction);
-                }
 
                 Vector3D.Dot(ref p.Velocity, ref p.Velocity, out p.VelocityLengthSqr);
                 p.TravelMagnitude = p.Velocity * StepConst;

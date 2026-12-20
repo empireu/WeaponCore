@@ -611,7 +611,8 @@ namespace CoreSystems
                             Velocity = Vector3.Lerp(newFrame.Velocity, oldFrame.Velocity, t),
                             PrevVelocity0 = Vector3.Lerp(newFrame.PrevVelocity0, oldFrame.PrevVelocity0, t),
                             PrevVelocity1 = Vector3.Lerp(newFrame.PrevVelocity1, oldFrame.PrevVelocity1, t),
-                            InheritedSpeed = MathHelper.Lerp(newFrame.InheritedSpeed, oldFrame.InheritedSpeed, (float)t)
+                            InheritedSpeed = MathHelper.Lerp(newFrame.InheritedSpeed, oldFrame.InheritedSpeed, (float)t),
+                            Direction = Vector3.Lerp(newFrame.Direction, oldFrame.Direction, t)
                         };
                     }
                     

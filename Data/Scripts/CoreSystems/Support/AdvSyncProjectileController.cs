@@ -37,11 +37,6 @@ namespace WeaponCore.Data.Scripts.CoreSystems.Support
                 projectile.PrevVelocity0 = FinalPrevVelocity0;
                 projectile.PrevVelocity1 = FinalPrevVelocity1;
 
-                if (!Vector3D.IsZero(FinalVelocity))
-                {
-                    Vector3D.Normalize(ref FinalVelocity, out projectile.Direction);
-                }
-
                 Vector3D.Dot(ref projectile.Velocity, ref projectile.Velocity, out projectile.VelocityLengthSqr);
                 
                 return;
@@ -69,11 +64,6 @@ namespace WeaponCore.Data.Scripts.CoreSystems.Support
             VelPrev1 = interpolatedVelocity;
 
             projectile.Velocity = interpolatedVelocity;
-
-            if (!Vector3D.IsZero(interpolatedVelocity))
-            {
-                Vector3D.Normalize(ref interpolatedVelocity, out projectile.Direction);
-            }
 
             Vector3D.Dot(ref projectile.Velocity, ref projectile.Velocity, out projectile.VelocityLengthSqr);
         }

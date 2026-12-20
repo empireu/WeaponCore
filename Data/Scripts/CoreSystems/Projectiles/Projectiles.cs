@@ -305,7 +305,8 @@ namespace CoreSystems.Projectiles
                                 RandOffsetDir = info.Storage.RandOffsetDir,
                                 OffsetTarget = p.OffsetTarget,
                                 AngleVariance = (float)(info.Storage.ApproachInfo?.AngleVariance ?? 0),
-                                InheritedSpeed = aConst.BleedInheritedSpeed ? (float)p.InheritedSpeed : 0
+                                InheritedSpeed = aConst.BleedInheritedSpeed ? (float)p.InheritedSpeed : 0,
+                                Direction = p.Direction
                             });
                         }
 

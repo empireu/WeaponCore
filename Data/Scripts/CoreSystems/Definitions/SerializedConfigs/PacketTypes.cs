@@ -471,6 +471,7 @@ namespace CoreSystems
         [ProtoMember(7)] public Vector3D OffsetTarget;
         [ProtoMember(8)] public float AngleVariance;
         [ProtoMember(9)] public float InheritedSpeed;
+        [ProtoMember(10)] public Vector3 Direction;
     }
 
     internal struct AdvProjectilePositionSyncEntry
