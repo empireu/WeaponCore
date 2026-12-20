@@ -311,7 +311,14 @@ namespace CoreSystems.Projectiles
                         }
 
                         double distChanged;
-                        Vector3D.Dot(ref p.Direction, ref p.TravelMagnitude, out distChanged);
+                        if (aConst.IsSmart)
+                        {
+                            distChanged = p.TravelMagnitude.Length();
+                        }
+                        else
+                        {
+                            Vector3D.Dot(ref p.Direction, ref p.TravelMagnitude, out distChanged);
+                        }
                         info.DistanceTraveled += Math.Abs(distChanged);
                         
                         if (info.RelativeAge > aConst.MaxLifeTime)
